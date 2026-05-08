@@ -1,0 +1,9 @@
+# Local (macOS-safe) development dependencies.
+# Scope: static checks, preflight wiring checks, and lightweight scripts.
+# Not intended for full Hunyuan GPU inference/testing.
+
+pytest==9.0.2
+torch==2.8.0
+modal>=1.0.0
+numpy>=1.24.4
+opencv-python-headless>=4.10.0.84

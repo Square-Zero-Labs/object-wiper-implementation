@@ -1,0 +1,26 @@
+{
+  "name": "Object Wiper Experiment",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": "."
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "OpenAI.chatgpt",
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-toolsai.jupyter"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "python.terminal.activateEnvironment": false
+      }
+    }
+  },
+  "containerEnv": {
+    "PYTHONPATH": "${containerWorkspaceFolder}/sam2:${containerWorkspaceFolder}/hunyuan-video"
+  },
+  "onCreateCommand": "python -m pip install --no-cache-dir -r .devcontainer/requirements-devcontainer.txt && python -m pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch==2.8.0+cpu",
+  "remoteUser": "vscode"
+}
